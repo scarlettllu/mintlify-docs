@@ -37,6 +37,7 @@
         "product": "Data analysis agent",
         "pages": [
           "file-4",
+          "untitled-page-9",
           {
             "group": "核心功能",
             "pages": [
@@ -49,7 +50,6 @@
               "untitled-page-5"
             ]
           },
-          "untitled-page-9",
           {
             "group": "底层设计",
             "pages": [
