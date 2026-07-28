@@ -1,0 +1,24 @@
+---
+title: "项目结构"
+---
+
+```text
+data-analysis-agent/
+├── main.py                 # Streamlit 入口
+├── config.py               # 全局配置
+├── requirements.txt
+├── data/
+│   └── sample_sales.csv    # 示例销售数据
+├── scripts/
+│   └── gen_sample.py       # 生成更完整的示例数据
+└── src/
+    ├── data_connector/     # 数据连接（CSV/Excel/SQLite/MySQL/PG 预留）
+    ├── schema_manager/     # Schema 摘要 + 业务语义层
+    ├── executor/           # SQL/Python 执行器
+    ├── planner/            # 任务规划 + 归因分析
+    ├── visualizer/         # 自动图表选择与生成
+    ├── automl/             # 预测建模 + 数据质量检测
+    ├── dashboard/          # 仪表板配置生成
+    ├── provenance/         # 分析溯源与证据链
+    └── agent/              # Agent 编排器（核心）
+```

@@ -31,7 +31,44 @@
           "icon": "newspaper"
         }
       ]
-    }
+    },
+    "products": [
+      {
+        "product": "Data analysis agent",
+        "pages": [
+          "file-4",
+          {
+            "group": "核心功能",
+            "pages": [
+              "untitled-page",
+              "untitled-page-1",
+              "untitled-page-2",
+              "untitled-page-3",
+              "untitled-page-4",
+              "untitled-page-6",
+              "untitled-page-5"
+            ]
+          },
+          "untitled-page-9",
+          {
+            "group": "底层设计",
+            "pages": [
+              "file",
+              "file-1",
+              "file-2"
+            ]
+          },
+          {
+            "group": "差异分析",
+            "pages": [
+              "untitled-page-8",
+              "untitled-page-7",
+              "file-3"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "logo": {
     "light": "/logo/light.svg",

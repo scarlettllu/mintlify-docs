@@ -1,0 +1,39 @@
+---
+title: "底层架构设计"
+---
+
+```text
+用户自然语言
+    │
+    ▼
+TaskPlanner ──→ 识别任务类型（查询/质量/归因/预测/仪表板）
+    │
+    ▼
+SchemaReader + SemanticLayer ──→ 字段映射，避免幻觉
+    │
+    ▼
+AgentOrchestrator
+    ├── SQLExecutor / PythonExecutor ──→ 自动执行
+    ├── AttributionAnalyzer ──→ 维度下钻 + 贡献度
+    ├── TimeSeriesForecaster ──→ AutoML 预测
+    ├── ChartGenerator ──→ 自动可视化 + 解读
+    ├── DashboardGenerator ──→ 仪表板
+    └── ProvenanceTracker ──→ 溯源与证据链
+    │
+    ▼
+Streamlit UI ──→ 结果 / 图表 / 报告 / 仪表板
+```
+
+本数据分析 Agent 采用**大模型任务规划 \+ 专用计算模块**分层架构，整体为模块化 Python 本地应用，自上至下五层：
+
+1. **交互层（Streamlit）**
+    承载用户提问、数据上传，展示表格、图表、分析结论与证据链；会话信息存放内存。
+2. **Agent 调度层（核心）**
+    接收自然语言请求，拆解复杂分析子任务，调度下游组件运行，捕获异常并尝试自动重试。
+3. **语义解析层**
+    自动提取数据表 Schema，维护业务指标别名映射，约束代码生成范围，降低字段幻觉。
+4. **执行计算层**
+    内置独立执行单元：SQL/Python 运行器、指标归因计算器、可视化模块、时序预测模块、溯源记录模块。
+
+5. **数据源接入层**
+    当前支持 CSV、Excel 本地文件导入；预留接口可扩展各类数据库，数据留存本地。
